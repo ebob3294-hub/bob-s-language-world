@@ -5,6 +5,21 @@ import { getCategory } from "@/lib/vocab";
 
 export const Route = createFileRoute("/ages/$ageId")({
   component: AgePage,
+  head: ({ loaderData }) => {
+    const group = loaderData?.group;
+    const title = group ? `${group.name.en} (${group.range}) — Learn with Chama` : "Age learning tracks — Learn with Chama";
+    const description = group?.tagline.en ?? "Age-based language lessons, vocabulary and mini-games for young learners.";
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary" },
+      ],
+    };
+  },
   loader: ({ params }) => {
     const group = getAgeGroup(params.ageId);
     if (!group) throw notFound();

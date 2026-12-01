@@ -5,6 +5,16 @@ import { CATEGORIES, speak, stripArticle, type Lang } from "@/lib/vocab";
 
 export const Route = createFileRoute("/play/flashcards")({
   component: Flashcards,
+  head: () => ({
+    meta: [
+      { title: "Flashcards — Learn with Chama" },
+      { name: "description", content: "Practice English and French vocabulary with audio flashcards for kids." },
+      { property: "og:title", content: "Vocabulary Flashcards — Learn with Chama" },
+      { property: "og:description", content: "Listen, reveal and review illustrated vocabulary in English and French." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
 });
 
 const ALL_ITEMS = CATEGORIES.flatMap((c) =>

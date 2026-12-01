@@ -2,6 +2,8 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { VitePWA } from "vite-plugin-pwa";
 
+type RuntimeCacheMatch = { request: Request; url: URL; sameOrigin: boolean };
+
 export default defineConfig({
   tanstackStart: {
     server: { entry: "server" },
@@ -41,7 +43,7 @@ export default defineConfig({
           ],
           runtimeCaching: [
             {
-              urlPattern: ({ request }) => request.mode === "navigate",
+              urlPattern: ({ request }: RuntimeCacheMatch) => request.mode === "navigate",
               handler: "NetworkFirst",
               options: {
                 cacheName: "html-cache",
@@ -49,14 +51,14 @@ export default defineConfig({
               },
             },
             {
-              urlPattern: ({ request, sameOrigin }) =>
+              urlPattern: ({ request, sameOrigin }: RuntimeCacheMatch) =>
                 sameOrigin && ["style", "script", "worker", "document"].includes(request.destination),
               handler: "StaleWhileRevalidate",
               options: { cacheName: "assets-cache" },
             },
             {
               // Images (app art, mascot, story pictures) — even cross-origin
-              urlPattern: ({ request }) => request.destination === "image",
+              urlPattern: ({ request }: RuntimeCacheMatch) => request.destination === "image",
               handler: "CacheFirst",
               options: {
                 cacheName: "image-cache",
@@ -66,7 +68,7 @@ export default defineConfig({
             },
             {
               // Audio files (pronunciation / story narration)
-              urlPattern: ({ request, url }) =>
+              urlPattern: ({ request, url }: RuntimeCacheMatch) =>
                 request.destination === "audio" || /\.(mp3|ogg|wav|m4a|aac)$/i.test(url.pathname),
               handler: "CacheFirst",
               options: {
@@ -78,7 +80,7 @@ export default defineConfig({
             },
             {
               // Fonts (Google Fonts CSS + files) so text renders offline
-              urlPattern: ({ request, url }) =>
+              urlPattern: ({ request, url }: RuntimeCacheMatch) =>
                 request.destination === "font" ||
                 url.origin === "https://fonts.googleapis.com" ||
                 url.origin === "https://fonts.gstatic.com",

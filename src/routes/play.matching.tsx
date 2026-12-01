@@ -5,6 +5,16 @@ import { CATEGORIES, speak, stripArticle, type VocabItem } from "@/lib/vocab";
 
 export const Route = createFileRoute("/play/matching")({
   component: Matching,
+  head: () => ({
+    meta: [
+      { title: "Memory Match — Learn with Chama" },
+      { name: "description", content: "Match illustrated pictures with their English vocabulary words." },
+      { property: "og:title", content: "Memory Match — Learn with Chama" },
+      { property: "og:description", content: "Practice vocabulary and memory with a playful matching game." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
 });
 
 const ALL = CATEGORIES.flatMap((c) => c.items);

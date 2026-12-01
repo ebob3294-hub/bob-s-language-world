@@ -15,8 +15,12 @@ export const Route = createFileRoute("/stories/")({
   component: StoriesIndex,
   head: () => ({
     meta: [
-      { title: "Stories — Learn with Chama" },
-      { name: "description", content: "Short kids stories in English, French, and Arabic — by age group." },
+      { title: "Trilingual Stories for Kids — Learn with Chama" },
+      { name: "description", content: "Browse age-based children's stories in English, French and Arabic, with read-aloud support." },
+      { property: "og:title", content: "Trilingual Stories for Kids — Learn with Chama" },
+      { property: "og:description", content: "Choose an age group and a language, then listen to short children's stories." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
 });

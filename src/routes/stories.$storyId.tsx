@@ -16,14 +16,20 @@ export const Route = createFileRoute("/stories/$storyId")({
     if (!story) throw notFound();
     return { story };
   },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          { title: `${loaderData.story.title.en} — Learn with Chama` },
-          { name: "description", content: loaderData.story.moral.en },
-        ]
-      : [{ title: "Story not found" }],
-  }),
+  head: ({ loaderData }) => {
+    const title = loaderData ? `${loaderData.story.title.en} — Learn with Chama` : "Story not found — Learn with Chama";
+    const description = loaderData?.story.moral.en ?? "Read a children's story in English, French or Arabic.";
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary" },
+      ],
+    };
+  },
   component: StoryPage,
   notFoundComponent: () => (
     <div className="min-h-screen grid place-items-center p-6 text-center">

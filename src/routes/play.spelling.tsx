@@ -5,6 +5,16 @@ import { CATEGORIES, speak, stripArticle, type Lang, type VocabItem } from "@/li
 
 export const Route = createFileRoute("/play/spelling")({
   component: Spelling,
+  head: () => ({
+    meta: [
+      { title: "Spelling Practice — Learn with Chama" },
+      { name: "description", content: "Listen to English and French vocabulary, then spell each word." },
+      { property: "og:title", content: "Spelling Practice — Learn with Chama" },
+      { property: "og:description", content: "A listening and spelling game for young language learners." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
 });
 
 const ALL: VocabItem[] = CATEGORIES.flatMap((c) => c.items).filter(

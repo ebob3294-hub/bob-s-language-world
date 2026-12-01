@@ -5,6 +5,16 @@ import { CATEGORIES, speak, stripArticle, type Lang, type VocabItem } from "@/li
 
 export const Route = createFileRoute("/play/quiz")({
   component: Quiz,
+  head: () => ({
+    meta: [
+      { title: "Vocabulary Quiz — Learn with Chama" },
+      { name: "description", content: "A friendly picture quiz to practice English and French words." },
+      { property: "og:title", content: "Vocabulary Quiz — Learn with Chama" },
+      { property: "og:description", content: "Choose the picture that matches each spoken vocabulary word." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
 });
 
 const ALL = CATEGORIES.flatMap((c) => c.items);

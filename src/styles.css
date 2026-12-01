@@ -55,36 +55,51 @@
 :root {
   --radius: 1rem;
 
-  --bob-blue: #4CC9FE;
-  --bob-yellow: #FFF3C7;
-  --bob-orange: #FF9F66;
-  --bob-green: #A1DD70;
-  --bob-pink: #FFB4B4;
-  --bob-cream: #FDFCF0;
-  --parent-purple: #7E60BF;
+  --bob-blue: #38BDF8;
+  --bob-yellow: #FCD34D;
+  --bob-orange: #FB923C;
+  --bob-green: #34D399;
+  --bob-pink: #FB7185;
+  --bob-cream: #F8FAFC;
+  --parent-purple: #8B5CF6;
 
-  --background: #FDFCF0;
-  --foreground: #2A2520;
+  --background: #F8FAFC;
+  --foreground: #1E293B;
 
   --card: #FFFFFF;
-  --card-foreground: #2A2520;
+  --card-foreground: #1E293B;
   --popover: #FFFFFF;
-  --popover-foreground: #2A2520;
+  --popover-foreground: #1E293B;
 
-  --primary: #4CC9FE;
+  --primary: #0EA5E9;
   --primary-foreground: #FFFFFF;
-  --secondary: #FF9F66;
+  --secondary: #FB7185;
   --secondary-foreground: #FFFFFF;
 
-  --muted: #F5F1E4;
-  --muted-foreground: #78716C;
-  --accent: #FFF3C7;
-  --accent-foreground: #2A2520;
+  --muted: #F1F5F9;
+  --muted-foreground: #64748B;
+  --accent: #E0F2FE;
+  --accent-foreground: #1E293B;
   --destructive: #EF4444;
   --destructive-foreground: #FFFFFF;
-  --border: #EDE7D5;
-  --input: #EDE7D5;
-  --ring: #4CC9FE;
+  --border: #E2E8F0;
+  --input: #E2E8F0;
+  --ring: #38BDF8;
+}
+
+@keyframes chama-float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+
+.animate-chama-float {
+  animation: chama-float 4.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-chama-float {
+    animation: none;
+  }
 }
 
 @layer base {

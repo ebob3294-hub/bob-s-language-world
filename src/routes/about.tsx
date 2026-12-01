@@ -11,6 +11,10 @@ export const Route = createFileRoute("/about")({
     meta: [
       { title: "About — Learn with Chama" },
       { name: "description", content: "About Learn with Chama — a joyful language app for kids in English, French and Arabic." },
+      { property: "og:title", content: "About Learn with Chama" },
+      { property: "og:description", content: "Meet the multilingual learning playground for children and its creator." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
 });

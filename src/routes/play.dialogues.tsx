@@ -17,6 +17,10 @@ export const Route = createFileRoute("/play/dialogues")({
     meta: [
       { title: "Dialogues — Learn with Chama" },
       { name: "description", content: "Everyday conversations in English, French and Arabic." },
+      { property: "og:title", content: "Everyday Dialogues — Learn with Chama" },
+      { property: "og:description", content: "Practice friendly everyday conversations in three languages." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: DialoguesPage,

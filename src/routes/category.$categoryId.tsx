@@ -5,6 +5,23 @@ import { getCategory, speak, stripArticle, type Lang } from "@/lib/vocab";
 
 export const Route = createFileRoute("/category/$categoryId")({
   component: CategoryPage,
+  head: ({ loaderData }) => {
+    const category = loaderData?.category;
+    const title = category ? `${category.name.en} — Learn with Chama` : "Vocabulary categories — Learn with Chama";
+    const description = category
+      ? `Explore ${category.items.length} illustrated ${category.name.en.toLowerCase()} words in English, French and Arabic.`
+      : "Explore illustrated vocabulary in English, French and Arabic.";
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary" },
+      ],
+    };
+  },
   loader: ({ params }) => {
     const category = getCategory(params.categoryId);
     if (!category) throw notFound();

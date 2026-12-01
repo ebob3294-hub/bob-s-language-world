@@ -17,6 +17,10 @@ export const Route = createFileRoute("/play/grammar")({
     meta: [
       { title: "Grammar rules — Learn with Chama" },
       { name: "description", content: "Simple grammar rules with examples in three languages." },
+      { property: "og:title", content: "Grammar Practice — Learn with Chama" },
+      { property: "og:description", content: "Discover simple language rules with examples for children." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: GrammarPage,
