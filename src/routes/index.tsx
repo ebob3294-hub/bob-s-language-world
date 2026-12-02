@@ -3,9 +3,9 @@ import { ArrowDown, ArrowRight, BookOpen, Search, Sparkles, Volume2 } from "luci
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { CATEGORIES, speakStory, type Lang } from "@/lib/vocab";
+import { CATEGORIES, type Lang } from "@/lib/vocab";
 import { AGE_GROUPS } from "@/lib/ageGroups";
-import { STORIES } from "@/lib/stories";
+import { STORIES, speakStory } from "@/lib/stories";
 import { BobHeader } from "@/components/BobHeader";
 import chamaMascot from "@/assets/chama-mascot.png";
 

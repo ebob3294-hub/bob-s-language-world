@@ -5,6 +5,11 @@ import { getCategory, speak, stripArticle, type Lang } from "@/lib/vocab";
 
 export const Route = createFileRoute("/category/$categoryId")({
   component: CategoryPage,
+  loader: ({ params }) => {
+    const category = getCategory(params.categoryId);
+    if (!category) throw notFound();
+    return { category };
+  },
   head: ({ loaderData }) => {
     const category = loaderData?.category;
     const title = category ? `${category.name.en} — Learn with Chama` : "Vocabulary categories — Learn with Chama";
@@ -21,11 +26,6 @@ export const Route = createFileRoute("/category/$categoryId")({
         { name: "twitter:card", content: "summary" },
       ],
     };
-  },
-  loader: ({ params }) => {
-    const category = getCategory(params.categoryId);
-    if (!category) throw notFound();
-    return { category };
   },
   notFoundComponent: () => (
     <div className="min-h-screen bg-background">
