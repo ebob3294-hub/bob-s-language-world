@@ -14,6 +14,152 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { registerPWA } from "../lib/pwa";
 
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [role="button"], [tabindex]:not([tabindex="-1"])';
+
+type RemoteDirection = "up" | "down" | "left" | "right";
+
+function getRemoteDirection(event: KeyboardEvent): RemoteDirection | null {
+  switch (event.key) {
+    case "ArrowUp":
+    case "Up":
+      return "up";
+    case "ArrowDown":
+    case "Down":
+      return "down";
+    case "ArrowLeft":
+    case "Left":
+      return "left";
+    case "ArrowRight":
+    case "Right":
+      return "right";
+  }
+
+  switch (event.keyCode) {
+    case 19:
+    case 38:
+      return "up";
+    case 20:
+    case 40:
+      return "down";
+    case 21:
+    case 37:
+      return "left";
+    case 22:
+    case 39:
+      return "right";
+    default:
+      return null;
+  }
+}
+
+function isTextEntryTarget(target: EventTarget | null): boolean {
+  if (
+    target instanceof HTMLTextAreaElement ||
+    target instanceof HTMLSelectElement ||
+    (target instanceof HTMLElement && target.isContentEditable)
+  ) {
+    return true;
+  }
+
+  if (!(target instanceof HTMLInputElement)) return false;
+  return !["button", "checkbox", "radio", "submit", "reset", "range", "color", "file"].includes(
+    target.type,
+  );
+}
+
+function getFocusableControls(): HTMLElement[] {
+  return Array.from(document.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+    (element) =>
+      element.tabIndex >= 0 &&
+      !element.closest('[hidden], [inert], [aria-hidden="true"]') &&
+      element.getClientRects().length > 0,
+  );
+}
+
+function findDirectionalControl(
+  current: HTMLElement,
+  controls: HTMLElement[],
+  direction: RemoteDirection,
+): HTMLElement | null {
+  const currentRect = current.getBoundingClientRect();
+  const currentX = currentRect.left + currentRect.width / 2;
+  const currentY = currentRect.top + currentRect.height / 2;
+  let bestControl: HTMLElement | null = null;
+  let bestScore = Number.POSITIVE_INFINITY;
+
+  for (const candidate of controls) {
+    if (candidate === current) continue;
+
+    const rect = candidate.getBoundingClientRect();
+    const deltaX = rect.left + rect.width / 2 - currentX;
+    const deltaY = rect.top + rect.height / 2 - currentY;
+    const primaryDistance =
+      direction === "left" ? -deltaX : direction === "right" ? deltaX : direction === "up" ? -deltaY : deltaY;
+
+    if (primaryDistance <= 4) continue;
+
+    const crossDistance = direction === "left" || direction === "right" ? Math.abs(deltaY) : Math.abs(deltaX);
+    const score = primaryDistance + crossDistance * 1.6;
+    if (score < bestScore) {
+      bestControl = candidate;
+      bestScore = score;
+    }
+  }
+
+  return bestControl;
+}
+
+function setupTvRemoteNavigation() {
+  const userAgent = navigator.userAgent;
+  const tvUserAgent = /android\s?tv|google\s?tv|smart[- ]?tv|bravia|aft[a-z0-9]+|mitv/i.test(userAgent);
+  const wideAndroidBox = /android/i.test(userAgent) && window.matchMedia("(min-width: 960px)").matches;
+  const supportsRemoteNavigation = tvUserAgent || wideAndroidBox;
+
+  if (supportsRemoteNavigation) {
+    document.documentElement.dataset.tvUi = "true";
+  }
+
+  const handleKeyDown = (event: KeyboardEvent) => {
+    if (!supportsRemoteNavigation) return;
+
+    const isDpadCenter = event.keyCode === 23 || event.key === "Select";
+    if (isDpadCenter && !isTextEntryTarget(event.target)) {
+      const activeElement = document.activeElement;
+      if (
+        activeElement instanceof HTMLElement &&
+        activeElement.matches('a[href], button, [role="button"], input[type="checkbox"], input[type="radio"]')
+      ) {
+        event.preventDefault();
+        activeElement.click();
+      }
+      return;
+    }
+
+    const direction = getRemoteDirection(event);
+    if (!direction || isTextEntryTarget(event.target)) return;
+
+    const controls = getFocusableControls();
+    const activeElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const nextControl =
+      !activeElement || activeElement === document.body || !controls.includes(activeElement)
+        ? controls[0]
+        : findDirectionalControl(activeElement, controls, direction);
+
+    if (nextControl) {
+      event.preventDefault();
+      nextControl.focus();
+    }
+  };
+
+  document.addEventListener("keydown", handleKeyDown, true);
+
+  return () => {
+    document.removeEventListener("keydown", handleKeyDown, true);
+    delete document.documentElement.dataset.tvUi;
+  };
+}
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -136,6 +282,7 @@ function RootComponent() {
 
   useEffect(() => {
     registerPWA();
+    return setupTvRemoteNavigation();
   }, []);
 
   return (

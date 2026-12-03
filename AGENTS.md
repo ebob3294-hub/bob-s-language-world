@@ -12,3 +12,4 @@
 # Android packaging
 - Keep Capacitor packaging separate from hosted web releases: native builds use a static SPA shell, relative assets, and hash navigation only on native devices so public web URLs remain unchanged.
 - Keep installed dependencies out of version control; package lockfiles must provide complete dependency installs so stale package files cannot block builds.
+- Keep global D-pad focus movement in the root web shell and make Android Leanback launcher support optional so the same app works on TV and touch devices.

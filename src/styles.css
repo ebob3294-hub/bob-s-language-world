@@ -119,3 +119,36 @@
     font-family: var(--font-arabic);
   }
 }
+
+html[data-tv-ui="true"] {
+  font-size: 112.5%;
+}
+
+html[data-tv-ui="true"] main {
+  max-width: 100rem;
+}
+
+html[data-tv-ui="true"] header nav {
+  max-width: 100rem;
+}
+
+html[data-tv-ui="true"] :is(button, input, select, textarea) {
+  min-height: 2.75rem;
+}
+
+html[data-tv-ui="true"]
+  :is(a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
+  position: relative;
+  z-index: 20;
+  outline: 0.25rem solid var(--ring);
+  outline-offset: 0.25rem;
+  box-shadow: 0 0 0 0.45rem color-mix(in srgb, var(--ring) 24%, transparent);
+  transform: scale(1.035);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-tv-ui="true"]
+    :is(a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
+    transform: none;
+  }
+}
