@@ -249,11 +249,21 @@ function Home() {
               {t.greeting}
             </p>
             <div className="flex flex-wrap justify-center gap-3 pt-1 lg:justify-start">
-              <Button asChild size="lg" className="rounded-2xl bg-bob-orange px-6 font-bold text-foreground shadow-md hover:bg-bob-orange/90">
-                <a href="#age-section">
-                  {t.start}
-                  <ArrowDown aria-hidden="true" />
-                </a>
+              <Button
+                type="button"
+                size="lg"
+                onClick={() => {
+                  const ageSection = document.getElementById("age-section");
+                  ageSection?.querySelector<HTMLElement>('a[href]')?.focus({ preventScroll: true });
+                  ageSection?.scrollIntoView({
+                    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+                    block: "start",
+                  });
+                }}
+                className="rounded-2xl bg-bob-orange px-6 font-bold text-foreground shadow-md hover:bg-bob-orange/90"
+              >
+                {t.start}
+                <ArrowDown aria-hidden="true" />
               </Button>
               <Button asChild size="lg" variant="outline" className="rounded-2xl border-card bg-card/80 px-6 font-bold">
                 <Link to="/play/quiz">

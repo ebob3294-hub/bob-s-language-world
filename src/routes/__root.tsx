@@ -113,10 +113,11 @@ function findDirectionalControl(
 function setupTvRemoteNavigation() {
   const userAgent = navigator.userAgent;
   const tvUserAgent = /android\s?tv|google\s?tv|smart[- ]?tv|bravia|aft[a-z0-9]+|mitv/i.test(userAgent);
-  const wideAndroidBox = /android/i.test(userAgent) && window.matchMedia("(min-width: 960px)").matches;
-  const supportsRemoteNavigation = tvUserAgent || wideAndroidBox;
+  const androidDevice = /android/i.test(userAgent);
+  const wideAndroidBox = androidDevice && window.matchMedia("(min-width: 960px)").matches;
+  const supportsRemoteNavigation = tvUserAgent || androidDevice;
 
-  if (supportsRemoteNavigation) {
+  if (tvUserAgent || wideAndroidBox) {
     document.documentElement.dataset.tvUi = "true";
   }
 
