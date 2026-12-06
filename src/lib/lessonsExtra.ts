@@ -2,6 +2,7 @@
 // snippets. Content is organized per age group and available in EN / FR / AR.
 
 import type { AgeId } from "@/lib/ageGroups";
+import { speakText } from "@/lib/speech";
 
 export type ExtraLang = "en" | "fr" | "ar";
 
@@ -331,16 +332,7 @@ export const GRAMMAR: Record<AgeId, GrammarRule[]> = {
 };
 
 export function speakExtra(text: string, lang: ExtraLang) {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-  try {
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = lang === "en" ? "en-US" : lang === "fr" ? "fr-FR" : "ar-SA";
-    u.rate = 0.9;
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(u);
-  } catch {
-    // ignore
-  }
+  void speakText(text, lang, 0.9);
 }
 
 export const AGE_LABEL: Record<AgeId, string> = {

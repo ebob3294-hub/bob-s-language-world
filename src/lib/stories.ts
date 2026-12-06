@@ -1,6 +1,8 @@
 // Multi-language short stories for kids (English, French, Arabic).
 // Each story is tagged with an ageLevel matching the AGE_GROUPS ids.
 
+import { speakText } from "@/lib/speech";
+
 export type StoryLang = "en" | "fr" | "ar";
 export type StoryAgeLevel = "little" | "kids" | "tweens";
 
@@ -1132,15 +1134,5 @@ export function storiesForLevel(level: StoryAgeLevel): Story[] {
 }
 
 export function speakStory(text: string, lang: StoryLang) {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-  try {
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = lang === "en" ? "en-US" : lang === "fr" ? "fr-FR" : "ar-SA";
-    utter.rate = 0.85;
-    utter.pitch = 1.05;
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(utter);
-  } catch {
-    // ignore
-  }
+  void speakText(text, lang, 0.85, 1.05);
 }

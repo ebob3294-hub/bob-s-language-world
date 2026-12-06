@@ -1,6 +1,8 @@
 // Vocabulary data for Learn with Chama.
 // Emojis act as illustrations so every noun type is supported.
 
+import { speakText } from "@/lib/speech";
+
 export type Lang = "en" | "fr" | "ar";
 
 export interface VocabItem {
@@ -571,19 +573,9 @@ export function getCategory(id: string): Category | undefined {
   return CATEGORY_MAP[id];
 }
 
-// Speak a word using the browser's Web Speech API. Safe to no-op on SSR.
+// Speak a word with Android's native TTS in APKs and browser speech on the web.
 export function speak(text: string, lang: Lang) {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-  try {
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = lang === "en" ? "en-US" : lang === "fr" ? "fr-FR" : "ar-SA";
-    utter.rate = 0.85;
-    utter.pitch = 1.1;
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(utter);
-  } catch {
-    // Ignore synthesis errors — feature is a bonus, not required.
-  }
+  void speakText(text, lang, 0.85, 1.1);
 }
 
 // Strip French articles ("Le ", "La ", "L'", "Les ") for cleaner speech.
