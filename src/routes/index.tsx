@@ -315,7 +315,7 @@ function Home() {
               <p className="text-sm text-muted-foreground">{t.tracksHint}</p>
             </div>
           </div>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-3 tv-age-grid">
             {AGE_GROUPS.map((group) => (
               <Link
                 key={group.id}
@@ -386,7 +386,7 @@ function Home() {
           </div>
 
           {visibleCategories.length > 0 ? (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5 tv-category-grid">
               {visibleCategories.map((category) => {
                 const color = COLOR_MAP[category.color];
                 return (
@@ -477,7 +477,7 @@ function Home() {
               <p className="text-sm text-muted-foreground">{lang === "ar" ? "أنشطة قصيرة للتعلّم بالممارسة" : lang === "fr" ? "De petites activités pour apprendre en jouant" : "Little activities that make practice feel like play"}</p>
             </div>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 tv-game-grid">
             {games.map((game) => (
               <Link
                 key={game.key}

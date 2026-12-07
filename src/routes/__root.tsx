@@ -114,10 +114,13 @@ function setupTvRemoteNavigation() {
   const userAgent = navigator.userAgent;
   const tvUserAgent = /android\s?tv|google\s?tv|smart[- ]?tv|bravia|aft[a-z0-9]+|mitv/i.test(userAgent);
   const androidDevice = /android/i.test(userAgent);
-  const wideAndroidBox = androidDevice && window.matchMedia("(min-width: 960px)").matches;
+  const tvSizedAndroidViewport =
+    androidDevice &&
+    (window.matchMedia("(min-width: 720px)").matches ||
+      (!/mobile/i.test(userAgent) && window.matchMedia("(orientation: landscape)").matches));
   const supportsRemoteNavigation = tvUserAgent || androidDevice;
 
-  if (tvUserAgent || wideAndroidBox) {
+  if (tvUserAgent || tvSizedAndroidViewport) {
     document.documentElement.dataset.tvUi = "true";
   }
 

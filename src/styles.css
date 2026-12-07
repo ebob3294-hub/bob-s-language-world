@@ -132,6 +132,22 @@ html[data-tv-ui="true"] header nav {
   max-width: 100rem;
 }
 
+html[data-tv-ui="true"] .tv-age-grid {
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+}
+
+html[data-tv-ui="true"] .tv-category-grid {
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+}
+
+html[data-tv-ui="true"] .tv-game-grid {
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+
+html[data-tv-ui="true"] .tv-word-grid {
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+}
+
 html[data-tv-ui="true"] :is(button, input, select, textarea) {
   min-height: 2.75rem;
 }

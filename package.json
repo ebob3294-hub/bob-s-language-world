@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
-    "build:android": "npm run build && node scripts/prepare-capacitor.mjs",
+    "build:android": "vite build --base=./ && node scripts/prepare-capacitor.mjs",
     "android:sync": "npm run build:android && cap sync android",
     "android:open": "cap open android",
     "build:dev": "vite build --mode development",

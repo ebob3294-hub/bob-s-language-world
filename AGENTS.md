@@ -11,6 +11,7 @@
 
 # Android packaging
 - Keep Capacitor packaging separate from hosted web releases: native builds use a static SPA shell, relative assets, and hash navigation only on native devices so public web URLs remain unchanged.
+- Use root-relative asset URLs for hosted web builds and relative URLs only for Capacitor builds, so deep routes stay styled while APK assets resolve locally.
 - Keep installed dependencies out of version control; package lockfiles must provide complete dependency installs so stale package files cannot block builds.
 - Keep global D-pad focus movement in the root web shell and make Android Leanback launcher support optional so the same app works on TV and touch devices.
 - Route app speech through a client-safe shared helper: native Capacitor TTS on Android and browser speech on web; defer loading the native plugin because SSR evaluates imports.

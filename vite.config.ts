@@ -13,7 +13,7 @@ export default defineConfig({
     },
   },
   vite: {
-    base: "./",
+    base: "/",
     // لضمان نسخ وتخديم ملفات public بما فيها المجلدات الخفية (.well-known)
     publicDir: "public",
     build: {
